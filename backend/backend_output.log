@@ -1,0 +1,123 @@
+INFO:     Will watch for changes in these directories: ['/app/backend']
+/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/pydantic/_internal/_config.py:386: UserWarning: Valid config keys have changed in V2:
+* 'orm_mode' has been renamed to 'from_attributes'
+  warnings.warn(message, UserWarning)
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [36265] using StatReload
+/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/pydantic/_internal/_config.py:386: UserWarning: Valid config keys have changed in V2:
+* 'orm_mode' has been renamed to 'from_attributes'
+  warnings.warn(message, UserWarning)
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:     Started server process [36388]
+INFO:     Waiting for application startup.
+INFO:apscheduler.scheduler:Added job "bot_loop" to job store "default"
+INFO:apscheduler.scheduler:Scheduler started
+INFO:app.bot:Bot scheduler started.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:37200 - "GET /api/dashboard HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 415, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/middleware/cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/fastapi/routing.py", line 330, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/app/main.py", line 36, in get_dashboard
+    return DashboardData(
+           ^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 2 validation errors for DashboardData
+account
+  Input should be a valid dictionary or instance of Account [type=model_type, input_value=<app.models.Account object at 0x7f4d8952cd70>, input_type=Account]
+    For further information visit https://errors.pydantic.dev/2.13/v/model_type
+settings
+  Input should be a valid dictionary or instance of Settings [type=model_type, input_value=<app.models.Settings object at 0x7f4d8952fbc0>, input_type=Settings]
+    For further information visit https://errors.pydantic.dev/2.13/v/model_type
+INFO:apscheduler.executors.default:Running job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:37:01 UTC)" (scheduled at 2026-05-27 04:37:01.934277+00:00)
+INFO:apscheduler.executors.default:Job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:37:01 UTC)" executed successfully
+WARNING:  StatReload detected changes in 'app/schemas.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [36388]
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:     Started server process [47133]
+INFO:     Waiting for application startup.
+INFO:apscheduler.scheduler:Added job "bot_loop" to job store "default"
+INFO:apscheduler.scheduler:Scheduler started
+INFO:app.bot:Bot scheduler started.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49464 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:apscheduler.executors.default:Running job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:38:23 UTC)" (scheduled at 2026-05-27 04:38:23.163703+00:00)
+INFO:apscheduler.executors.default:Job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:39:23 UTC)" executed successfully
+INFO:apscheduler.executors.default:Running job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:40:23 UTC)" (scheduled at 2026-05-27 04:39:23.163703+00:00)
+INFO:apscheduler.executors.default:Job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:40:23 UTC)" executed successfully
+INFO:apscheduler.executors.default:Running job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:41:23 UTC)" (scheduled at 2026-05-27 04:40:23.163703+00:00)
+INFO:apscheduler.executors.default:Job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:41:23 UTC)" executed successfully
+INFO:     127.0.0.1:54602 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54614 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54616 - "GET /api/chart/AAPL HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54632 - "GET /api/chart/AAPL HTTP/1.1" 200 OK
+INFO:apscheduler.executors.default:Running job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:42:23 UTC)" (scheduled at 2026-05-27 04:41:23.163703+00:00)
+INFO:apscheduler.executors.default:Job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:42:23 UTC)" executed successfully
+INFO:     127.0.0.1:54640 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54650 - "GET /api/chart/AAPL HTTP/1.1" 200 OK
+INFO:apscheduler.executors.default:Running job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:43:23 UTC)" (scheduled at 2026-05-27 04:42:23.163703+00:00)
+INFO:apscheduler.executors.default:Job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:43:23 UTC)" executed successfully
+INFO:apscheduler.executors.default:Running job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:44:23 UTC)" (scheduled at 2026-05-27 04:43:23.163703+00:00)
+INFO:apscheduler.executors.default:Job "bot_loop (trigger: interval[0:01:00], next run at: 2026-05-27 04:44:23 UTC)" executed successfully
